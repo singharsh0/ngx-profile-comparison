@@ -1,5 +1,3 @@
-// Copy this file to environment.ts and add your API keys
-// Get your API keys from: https://api-ninjas.com/
 export const environment = {
   production: false,
   apiKeys: {

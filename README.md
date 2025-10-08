@@ -1,17 +1,16 @@
 # ngx-profile-comparison
 
-A production-ready Angular component library that visually compares two user profiles by highlighting their similarities and differences using AI-powered text similarity and face detection.
+A high-quality, production-ready Angular component library that visually compares two user profiles by highlighting their similarities and differences.
 
 ## Features
 
 - **Visual Profile Comparison**: Three-column layout showing user interests with shared interests in the center
 - **Text Similarity Analysis**: Uses API Ninjas Text Similarity API to calculate interest similarities
 - **Face Detection & Alignment**: Detects faces in profile images and aligns them eye-to-eye
-- **Interactive UI**: Horizontal dragging for overflow content with touch support
-- **Responsive Design**: Mobile-first design with modern glassmorphism effects
+- **Interactive UI**: Horizontal dragging with Swiper.js for overflow content
+- **Responsive Design**: Mobile-first design with glassmorphism effects
 - **TypeScript Support**: Fully typed with strict TypeScript interfaces
 - **Production Ready**: Environment-based configuration with proper error handling
-- **Simplified API**: Clean, easy-to-use component interface
 
 ## Installation
 
@@ -19,15 +18,11 @@ A production-ready Angular component library that visually compares two user pro
 npm install ngx-profile-comparison
 ```
 
-## Quick Setup
+## Setup
 
 ### 1. Environment Configuration
 
-Copy the example environment file and add your API keys:
-
-```bash
-cp projects/app/src/environments/environment.ts.example projects/app/src/environments/environment.ts
-```
+Create environment files in your Angular project:
 
 **environment.ts (Development)**
 ```typescript
@@ -51,13 +46,13 @@ export const environment = {
 };
 ```
 
-### 2. Get API Keys
+### 2. API Keys
 
 Get your API keys from [API Ninjas](https://api-ninjas.com/):
 - Text Similarity API: `https://api.api-ninjas.com/v1/textsimilarity`
 - Face Detection API: `https://api.api-ninjas.com/v1/facedetect`
 
-### 3. Import Component
+### 3. Module Import
 
 ```typescript
 import { NgModule } from '@angular/core';
@@ -106,22 +101,23 @@ export class ProfileDemoComponent {
   user1Image = 'https://example.com/user1.jpg';
   user2Image = 'https://example.com/user2.jpg';
 
-  onProfileViewed(event: ProfileViewEvent): void {
+  onProfileViewed(event: ProfileViewEvent): boolean {
     console.log('Profile viewed:', event);
+    return true;
   }
 }
 ```
 
 ### Input Properties
 
-| Property | Type | Default | Description |
-|----------|------|---------|-------------|
-| `user1Interests` | `string[]` | `[]` | Array of interests for User 1 (left column) |
-| `user2Interests` | `string[]` | `[]` | Array of interests for User 2 (right column) |
-| `user3Interests` | `string[]` | `[]` | Array of interests for User 3 (influences ordering) |
-| `user1Image` | `string` | `''` | Image URL for User 1 |
-| `user2Image` | `string` | `''` | Image URL for User 2 |
-| `similarityThreshold` | `number` | `0.8` | Threshold for combining similar interests |
+| Property | Type | Description |
+|----------|------|-------------|
+| `user1Interests` | `string[]` | Array of interests for User 1 |
+| `user2Interests` | `string[]` | Array of interests for User 2 |
+| `user3Interests` | `string[]` | Array of interests for User 3 (influences ordering) |
+| `user1Image` | `string` | Image URL for User 1 |
+| `user2Image` | `string` | Image URL for User 2 |
+| `similarityThreshold` | `number` | Threshold for combining similar interests (default: 0.8) |
 
 ### Output Events
 
@@ -133,14 +129,14 @@ export class ProfileDemoComponent {
 
 ### Core Services
 
-- **ProfileComparisonService**: Orchestrates the comparison logic and state management
-- **TextSimilarityService**: Handles text similarity calculations and API calls
-- **FaceDetectionService**: Manages face detection and alignment algorithms
-- **ConfigService**: Manages API configuration and environment validation
+- **ProfileComparisonService**: Orchestrates the comparison logic
+- **TextSimilarityService**: Handles text similarity API calls
+- **FaceDetectionService**: Manages face detection and alignment
+- **ConfigService**: Manages API configuration and environment variables
 
 ### Key Features
 
-1. **Smart Interest Ordering**:
+1. **Interest Ordering Algorithm**:
    - User 3's interests influence vertical ordering
    - Similar interests are grouped together
    - Cross-user similarities determine center placement
@@ -154,11 +150,6 @@ export class ProfileDemoComponent {
    - Graceful fallbacks for API failures
    - User-friendly error states
    - Production-ready error boundaries
-
-4. **Performance Optimized**:
-   - Efficient similarity calculations
-   - Minimal API calls
-   - Responsive UI updates
 
 ## Development
 
@@ -208,22 +199,17 @@ ng test lib
 
 The component uses API Ninjas Text Similarity API to calculate similarity scores between interests. This enables intelligent grouping and ordering of interests based on semantic similarity.
 
-**API Endpoint**: `https://api.api-ninjas.com/v1/textsimilarity`
-
 ### Face Detection API
 
 Face detection is performed using API Ninjas Face Detection API, which returns bounding box coordinates. The component uses these coordinates to align faces eye-to-eye for a more natural comparison view.
 
-**API Endpoint**: `https://api.api-ninjas.com/v1/facedetect`
-
 ## Styling
 
 The component uses modern CSS features including:
-- CSS Grid and Flexbox for responsive layout
+- CSS Grid and Flexbox for layout
 - Glassmorphism effects with backdrop-filter
 - CSS custom properties for theming
-- Mobile-first responsive design
-- Touch-friendly interactions
+- Responsive design with mobile-first approach
 
 ## Browser Support
 
@@ -232,52 +218,17 @@ The component uses modern CSS features including:
 - Safari 14+
 - Edge 90+
 
-## Production Deployment
-
-### Environment Variables
-
-For production deployment, set these environment variables:
-
-```bash
-TEXT_SIMILARITY_API_KEY=your_text_similarity_api_key
-FACE_DETECTION_API_KEY=your_face_detection_api_key
-```
-
-### Build for Production
-
-```bash
-ng build app --configuration production
-```
-
-### Docker Deployment
-
-```dockerfile
-FROM node:18-alpine as builder
-WORKDIR /app
-COPY package*.json ./
-RUN npm ci
-COPY . .
-RUN npm run build:lib
-RUN npm run build:app -- --configuration production
-
-FROM nginx:alpine
-COPY --from=builder /app/dist/app/browser /usr/share/nginx/html
-COPY nginx.conf /etc/nginx/nginx.conf
-EXPOSE 80
-CMD ["nginx", "-g", "daemon off;"]
-```
-
 ## Contributing
 
 1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
+2. Create a feature branch
+3. Make your changes
+4. Add tests
+5. Submit a pull request
 
 ## License
 
-MIT License - see [LICENSE](LICENSE) file for details
+MIT License - see LICENSE file for details
 
 ## Support
 
@@ -288,16 +239,9 @@ For support and questions:
 
 ## Changelog
 
-### v1.1.0 (Production Ready)
-- ✅ Moved API keys to environment configuration
-- ✅ Removed test/mock code and simplified structure
-- ✅ Improved error handling and validation
-- ✅ Enhanced documentation and setup instructions
-- ✅ Optimized performance and reduced complexity
-- ✅ Added production deployment guide
-
 ### v1.0.0
-- Initial release with core profile comparison functionality
+- Initial release
+- Core profile comparison functionality
 - API integration with API Ninjas
-- Responsive design with touch support
+- Responsive design with Swiper.js
 - TypeScript support

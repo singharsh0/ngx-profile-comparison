@@ -3,6 +3,7 @@ import { ProfileComparisonComponent } from '../../../../projects/lib/src/lib/pro
 import { ConfigService } from '../../../../projects/lib/src/lib/services/config.service';
 import { ProfileComparisonService } from '../../../../projects/lib/src/lib/services/profile-comparison.service';
 import { ProfileViewEvent } from '../../../../projects/lib/src/lib/interfaces/events.interface';
+import { environment } from '../environments/environment';
 
 @Component({
   selector: 'app-root',
@@ -85,11 +86,10 @@ export class AppComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    // Validate API keys on startup
-    const apiKeys = this.configService.validateApiKeys();
-    if (!apiKeys.textSimilarity || !apiKeys.faceDetection) {
-      console.warn('Some API keys are not configured. Please check your environment configuration.');
-    }
+    this.configService.setApiKeys(
+      environment.apiKeys.textSimilarity,
+      environment.apiKeys.faceDetection
+    );
   }
 
   onProfileViewed(event: ProfileViewEvent): boolean {
