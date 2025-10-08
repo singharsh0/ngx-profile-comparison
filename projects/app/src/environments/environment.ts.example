@@ -1,0 +1,9 @@
+// Copy this file to environment.ts and add your API keys
+// Get your API keys from: https://api-ninjas.com/
+export const environment = {
+  production: false,
+  apiKeys: {
+    textSimilarity: 'YOUR_TEXT_SIMILARITY_API_KEY_HERE',
+    faceDetection: 'YOUR_FACE_DETECTION_API_KEY_HERE'
+  }
+}; 

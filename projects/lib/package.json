@@ -1,0 +1,33 @@
+{
+  "name": "ngx-profile-comparison",
+  "version": "1.0.0",
+  "description": "Angular component library for comparing user profiles with text similarity and face detection",
+  "keywords": [
+    "angular",
+    "component",
+    "profile",
+    "comparison",
+    "similarity",
+    "face-detection",
+    "typescript"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/ngx-profile-comparison.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-username/ngx-profile-comparison/issues"
+  },
+  "homepage": "https://github.com/your-username/ngx-profile-comparison#readme",
+  "peerDependencies": {
+    "@angular/common": "^17.0.0",
+    "@angular/core": "^17.0.0",
+    "@angular/platform-browser": "^17.0.0",
+    "rxjs": "^7.0.0"
+  },
+  "dependencies": {
+    "swiper": "^11.0.0"
+  }
+}

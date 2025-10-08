@@ -1,0 +1,96 @@
+<div class="profile-comparison-container" [class.loading]="isLoading" [class.error]="hasError">
+  <!-- Background with blurred faces -->
+  <div class="background-container">
+    <div class="blurred-background">
+      <img [src]="user1Image" class="background-face user1-face" [style.transform]="user1FaceTransform" />
+      <img [src]="user2Image" class="background-face user2-face" [style.transform]="user2FaceTransform" />
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading-overlay">
+    <div class="loading-spinner"></div>
+    <p>Loading profile comparison...</p>
+    <p class="loading-details">Processing interests and detecting faces...</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="hasError" class="error-overlay">
+    <p>{{ errorMessage || 'An error occurred while processing profiles' }}</p>
+    <button (click)="retry()" class="retry-button">
+      Retry
+    </button>
+  </div>
+
+  <!-- Main Content -->
+  <div *ngIf="!isLoading && !hasError" class="profile-comparison">
+    <!-- Horizontal Drag Indicator -->
+    <div class="drag-indicator-container">
+      <div class="drag-lines left-lines">
+        <div class="drag-line"></div>
+        <div class="drag-line"></div>
+      </div>
+      <div class="drag-lines right-lines">
+        <div class="drag-line"></div>
+        <div class="drag-line"></div>
+      </div>
+    </div>
+
+    <!-- Main Content Area (Red Box) -->
+    <div class="main-content-area">
+      <!-- Three Column Layout -->
+      <div class="comparison-layout">
+        <!-- User 1 Column -->
+        <div class="user-column user1-column">
+          <h2 class="user-title">User 1 Interests</h2>
+          <div class="user-interests-container">
+            <div class="interest-item" 
+                 *ngFor="let interest of state.user1Interests; trackBy: trackByInterest"
+                 [class.highlighted]="interest.similarityScore >= 0.8">
+              {{ interest.interest }}
+            </div>
+          </div>
+          <button 
+            (click)="onViewProfile(UserId.USER1)"
+            class="view-profile-btn"
+            aria-label="View User 1 Profile"
+          >
+            View Profile
+          </button>
+        </div>
+
+        <!-- Center Shared Interests -->
+        <div class="center-section">
+          <div class="shared-interests-card">
+            <div 
+              *ngFor="let interest of state.centerInterests; trackBy: trackByInterest"
+              class="shared-interest-item"
+              [class.highlighted]="interest.similarityScore >= 0.8"
+            >
+              {{ interest.interest }}
+            </div>
+          </div>
+        </div>
+
+        <!-- User 2 Column -->
+        <div class="user-column user2-column">
+          <h2 class="user-title">User 2 Interests</h2>
+          <div class="user-interests-container">
+            <div class="interest-item" 
+                 *ngFor="let interest of state.user2Interests; trackBy: trackByInterest"
+                 [class.highlighted]="interest.similarityScore >= 0.8">
+              {{ interest.interest }}
+            </div>
+          </div>
+          <button 
+            (click)="onViewProfile(UserId.USER2)"
+            class="view-profile-btn"
+            aria-label="View User 2 Profile"
+          >
+            View Profile
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> 
